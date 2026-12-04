@@ -15,6 +15,7 @@ export default class WestanCriticMyReviewsRoute extends DiscourseRoute {
     });
     return {
       username: this.currentUser.username,
+      displayName: this.currentUser.name || this.currentUser.username,
       reviews: res.reviews || [],
     };
   }

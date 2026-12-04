@@ -137,7 +137,14 @@ export default class AddForm extends Component {
 
   <template>
     <div class="westan-add-form">
-      <LinkTo @route="westan-critic.index" class="westan-add-form__back">‹ Westan Critic</LinkTo>
+      <LinkTo @route="westan-critic.index" class="westan-add-form__back">
+        <span class="westan-back-circle" aria-hidden="true">
+          <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 12H4M4 12L10 18M4 12L10 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>Westan Critic</span>
+      </LinkTo>
       <h1 class="westan-add-form__title">{{i18n "westan.critic.add.title"}}</h1>
 
       <form class="westan-add-form__search" {{on "submit" this.search}}>

@@ -1,11 +1,18 @@
 import Component from "@glimmer/component";
 import { action } from "@ember/object";
 import { LinkTo } from "@ember/routing";
+import { service } from "@ember/service";
 import didInsert from "@ember/render-modifiers/modifiers/did-insert";
 import { i18n } from "discourse-i18n";
 
 export default class CriticNavPill extends Component {
+  @service router;
+
   cleanup = null;
+
+  get shouldShow() {
+    return this.router.currentRouteName !== "westan-critic.add";
+  }
 
   willDestroy() {
     super.willDestroy(...arguments);
@@ -113,17 +120,19 @@ export default class CriticNavPill extends Component {
   }
 
   <template>
-    <div class="westan-critic__nav-wrap">
-      <nav
-        class="westan-critic__nav"
-        aria-label="Navegação do Westan Critic"
-        {{didInsert this.setupPill}}
-      >
-        <LinkTo @route="westan-critic.index" class="westan-critic__nav-link">{{i18n "westan.critic.nav.home"}}</LinkTo>
-        <LinkTo @route="westan-critic.my-reviews" class="westan-critic__nav-link">{{i18n "westan.critic.nav.my_reviews"}}</LinkTo>
-        <LinkTo @route="westan-critic.releases" class="westan-critic__nav-link">{{i18n "westan.critic.nav.releases"}}</LinkTo>
-        <LinkTo @route="westan-critic.recent" class="westan-critic__nav-link">{{i18n "westan.critic.nav.recent"}}</LinkTo>
-      </nav>
-    </div>
+    {{#if this.shouldShow}}
+      <div class="westan-critic__nav-wrap">
+        <nav
+          class="westan-critic__nav"
+          aria-label="Navegação do Westan Critic"
+          {{didInsert this.setupPill}}
+        >
+          <LinkTo @route="westan-critic.index" class="westan-critic__nav-link">{{i18n "westan.critic.nav.home"}}</LinkTo>
+          <LinkTo @route="westan-critic.my-reviews" class="westan-critic__nav-link">{{i18n "westan.critic.nav.my_reviews"}}</LinkTo>
+          <LinkTo @route="westan-critic.releases" class="westan-critic__nav-link">{{i18n "westan.critic.nav.releases"}}</LinkTo>
+          <LinkTo @route="westan-critic.recent" class="westan-critic__nav-link">{{i18n "westan.critic.nav.recent"}}</LinkTo>
+        </nav>
+      </div>
+    {{/if}}
   </template>
 }

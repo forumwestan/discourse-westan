@@ -45,11 +45,16 @@ export default class ScoreRing extends Component {
   }
 
   get sizeClass() {
-    return this.args.size === "sm"
-      ? "wc-score-ring--sm"
-      : this.args.size === "lg"
-        ? "wc-score-ring--lg"
-        : "";
+    if (this.args.size === "sm") {
+      return "wc-score-ring--sm";
+    }
+    if (this.args.size === "lg") {
+      return "wc-score-ring--lg";
+    }
+    if (this.args.size === "xl") {
+      return "wc-score-ring--xl";
+    }
+    return "";
   }
 
   get positionClass() {

@@ -9,7 +9,7 @@
  */
 
 const DEFAULT_FONT =
-  '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, "Helvetica Neue", Arial, sans-serif';
+  'var(--font-family, "Area", -apple-system, BlinkMacSystemFont, system-ui, sans-serif)';
 
 const STAGE_RATIO = 2.1807;
 const CARD = 0.8745;
@@ -303,13 +303,17 @@ export function mountCoverFlow(root, options) {
     return () => {};
   }
 
-  const stageColor = options.stageColor || "#09080e";
+  const stageColor = options.stageColor || "transparent";
+  const isTransparentStage = stageColor === "transparent";
   const accent = options.accent || "#a12fe2";
   const captionColor = options.captionColor || "#ffffff";
   const loop = options.loop !== undefined ? Boolean(options.loop) : n >= 5;
   const sway = options.sway !== undefined ? options.sway : 1;
-  const wheel = options.wheel !== undefined ? Boolean(options.wheel) : true;
-  const font = options.font || DEFAULT_FONT;
+  const font =
+    options.font ||
+    (typeof getComputedStyle === "function"
+      ? getComputedStyle(root).fontFamily || DEFAULT_FONT
+      : DEFAULT_FONT);
   const onSelect = options.onSelect;
   const onIndexChange = options.onIndexChange;
 
@@ -366,41 +370,44 @@ export function mountCoverFlow(root, options) {
 
   const stage = document.createElement("div");
   stage.className = "wc-cf-stage";
-  stage.style.cssText = `position:absolute;background:${stageColor};touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;isolation:isolate;overflow:hidden;`;
+  stage.style.cssText = `position:absolute;background:${stageColor};touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;isolation:isolate;overflow:visible;`;
   root.appendChild(stage);
 
-  // Backdrop ambient layer
-  const backdropWrap = document.createElement("div");
-  backdropWrap.setAttribute("aria-hidden", "true");
-  backdropWrap.style.cssText = "position:absolute;inset:0;overflow:hidden;";
-  stage.appendChild(backdropWrap);
-
+  // Backdrop ambient layer (only rendered when stage has a solid background color)
   const backRefs = [];
   const backCanvases = [];
-  for (let i = 0; i < n; i++) {
-    const b = document.createElement("div");
-    b.style.cssText = "position:absolute;opacity:0;visibility:hidden;";
-    const cv = document.createElement("canvas");
-    cv.style.cssText = "width:100%;height:100%;display:block;";
-    b.appendChild(cv);
-    backdropWrap.appendChild(b);
-    backRefs.push(b);
-    backCanvases.push(cv);
+  let centerShadow = null;
+  if (!isTransparentStage) {
+    const backdropWrap = document.createElement("div");
+    backdropWrap.setAttribute("aria-hidden", "true");
+    backdropWrap.style.cssText = "position:absolute;inset:0;overflow:hidden;";
+    stage.appendChild(backdropWrap);
+
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement("div");
+      b.style.cssText = "position:absolute;opacity:0;visibility:hidden;";
+      const cv = document.createElement("canvas");
+      cv.style.cssText = "width:100%;height:100%;display:block;";
+      b.appendChild(cv);
+      backdropWrap.appendChild(b);
+      backRefs.push(b);
+      backCanvases.push(cv);
+    }
+
+    centerShadow = document.createElement("div");
+    centerShadow.style.cssText = "position:absolute;z-index:3;";
+    backdropWrap.appendChild(centerShadow);
+
+    const sideVignette = document.createElement("div");
+    sideVignette.style.cssText = `position:absolute;inset:0;z-index:3;background:linear-gradient(90deg, color-mix(in srgb, ${stageColor} 30%, transparent) 0%, transparent 32%, transparent 62%, color-mix(in srgb, ${stageColor} 45%, transparent) 100%);`;
+    backdropWrap.appendChild(sideVignette);
+
+    const floorGrad = document.createElement("div");
+    floorGrad.style.cssText = `position:absolute;inset:0;z-index:4;background:linear-gradient(180deg, ${FLOOR.map(
+      ([o, a]) => `color-mix(in srgb, ${stageColor} ${a}%, transparent) ${o}%`
+    ).join(", ")});`;
+    backdropWrap.appendChild(floorGrad);
   }
-
-  const centerShadow = document.createElement("div");
-  centerShadow.style.cssText = "position:absolute;z-index:3;";
-  backdropWrap.appendChild(centerShadow);
-
-  const sideVignette = document.createElement("div");
-  sideVignette.style.cssText = `position:absolute;inset:0;z-index:3;background:linear-gradient(90deg, color-mix(in srgb, ${stageColor} 30%, transparent) 0%, transparent 32%, transparent 62%, color-mix(in srgb, ${stageColor} 45%, transparent) 100%);`;
-  backdropWrap.appendChild(sideVignette);
-
-  const floorGrad = document.createElement("div");
-  floorGrad.style.cssText = `position:absolute;inset:0;z-index:4;background:linear-gradient(180deg, ${FLOOR.map(
-    ([o, a]) => `color-mix(in srgb, ${stageColor} ${a}%, transparent) ${o}%`
-  ).join(", ")});`;
-  backdropWrap.appendChild(floorGrad);
 
   // Covers layer
   const coversWrap = document.createElement("div");
@@ -431,7 +438,7 @@ export function mountCoverFlow(root, options) {
     card.appendChild(sh);
 
     const clip = document.createElement("div");
-    clip.style.cssText = `position:absolute;inset:0;overflow:hidden;background:${stageColor};`;
+    clip.style.cssText = `position:absolute;inset:0;overflow:hidden;background:${isTransparentStage ? "#1c1826" : stageColor};`;
 
     if (it.src) {
       const img = document.createElement("img");
@@ -440,18 +447,24 @@ export function mountCoverFlow(root, options) {
       img.draggable = false;
       img.decoding = "async";
       img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;";
-      img.onload = () => drawGlow(img, img.naturalWidth, img.naturalHeight, backCanvases[i]);
+      if (backCanvases[i]) {
+        img.onload = () => drawGlow(img, img.naturalWidth, img.naturalHeight, backCanvases[i]);
+      }
       clip.appendChild(img);
     } else {
       const cv = document.createElement("canvas");
       cv.style.cssText = "width:100%;height:100%;display:block;";
       drawFallbackCover(cv, it.title);
-      drawGlow(cv, cv.width, cv.height, backCanvases[i]);
+      if (backCanvases[i]) {
+        drawGlow(cv, cv.width, cv.height, backCanvases[i]);
+      }
       clip.appendChild(cv);
     }
 
     const fadeEl = document.createElement("div");
-    fadeEl.style.cssText = `position:absolute;inset:0;background:linear-gradient(180deg, transparent ${FADE_FROM * 100}%, ${stageColor} ${FADE_TO * 100}%);opacity:0;pointer-events:none;`;
+    fadeEl.style.cssText = isTransparentStage
+      ? "position:absolute;inset:0;background:rgba(12, 10, 18, 0.32);opacity:0;pointer-events:none;"
+      : `position:absolute;inset:0;background:linear-gradient(180deg, transparent ${FADE_FROM * 100}%, ${stageColor} ${FADE_TO * 100}%);opacity:0;pointer-events:none;`;
     clip.appendChild(fadeEl);
 
     // Bottom caption scrim for strong legibility over bright album covers
@@ -478,13 +491,15 @@ export function mountCoverFlow(root, options) {
     ringRefs.push(badge);
   });
 
-  // Far-left edge sink
-  const leftEdge = document.createElement("div");
-  leftEdge.setAttribute("aria-hidden", "true");
-  leftEdge.style.cssText = `position:absolute;inset:0;z-index:2000;pointer-events:none;background:linear-gradient(90deg, ${EDGE.map(
-    ([o, a]) => `color-mix(in srgb, ${stageColor} ${a}%, transparent) ${o}%`
-  ).join(", ")});`;
-  stage.appendChild(leftEdge);
+  // Far-left edge sink (only when solid dark stage is enabled)
+  if (!isTransparentStage) {
+    const leftEdge = document.createElement("div");
+    leftEdge.setAttribute("aria-hidden", "true");
+    leftEdge.style.cssText = `position:absolute;inset:0;z-index:2000;pointer-events:none;background:linear-gradient(90deg, ${EDGE.map(
+      ([o, a]) => `color-mix(in srgb, ${stageColor} ${a}%, transparent) ${o}%`
+    ).join(", ")});`;
+    stage.appendChild(leftEdge);
+  }
 
   // Captions layer
   const capsWrap = document.createElement("div");
@@ -542,18 +557,24 @@ export function mountCoverFlow(root, options) {
     stage.style.top = `${L.sy}px`;
     stage.style.width = `${L.sw}px`;
     stage.style.height = `${L.sh}px`;
-    stage.style.clipPath = `path("${squircle(L.sw, L.sh, STAGE_CORNER * L.sh, STAGE_CORNER_N)}")`;
+    stage.style.clipPath = isTransparentStage
+      ? "none"
+      : `path("${squircle(L.sw, L.sh, STAGE_CORNER * L.sh, STAGE_CORNER_N)}")`;
 
     for (let i = 0; i < n; i++) {
-      backRefs[i].style.left = `${L.sw * 0.02}px`;
-      backRefs[i].style.top = `${-L.sh * 0.15}px`;
-      backRefs[i].style.width = `${L.sw * 1.06}px`;
-      backRefs[i].style.height = `${L.sh * 2.2}px`;
+      if (backRefs[i]) {
+        backRefs[i].style.left = `${L.sw * 0.02}px`;
+        backRefs[i].style.top = `${-L.sh * 0.15}px`;
+        backRefs[i].style.width = `${L.sw * 1.06}px`;
+        backRefs[i].style.height = `${L.sh * 2.2}px`;
+      }
 
       cardRefs[i].style.width = `${S}px`;
       cardRefs[i].style.height = `${S}px`;
       shadowRefs[i].style.borderRadius = `${(S * 0.05).toFixed(1)}px`;
-      shadowRefs[i].style.boxShadow = `0 ${(S * 0.012).toFixed(1)}px ${(S * 0.05).toFixed(1)}px rgba(0, 0, 0, 0.32)`;
+      shadowRefs[i].style.boxShadow = isTransparentStage
+        ? `0 ${(S * 0.04).toFixed(1)}px ${(S * 0.12).toFixed(1)}px -${(S * 0.02).toFixed(1)}px rgba(15, 10, 28, 0.34)`
+        : `0 ${(S * 0.012).toFixed(1)}px ${(S * 0.05).toFixed(1)}px rgba(0, 0, 0, 0.32)`;
       clipRefs[i].dataset.k = "";
 
       const titlePx = Math.max(13, S * TITLE.size);
@@ -569,12 +590,14 @@ export function mountCoverFlow(root, options) {
       }
     }
 
-    centerShadow.style.left = `${L.cx - S * 0.5}px`;
-    centerShadow.style.top = `${L.cy - S * 0.5}px`;
-    centerShadow.style.width = `${S}px`;
-    centerShadow.style.height = `${S}px`;
-    centerShadow.style.borderRadius = `${S * 0.06}px`;
-    centerShadow.style.boxShadow = `0 0 ${(S * 0.09).toFixed(1)}px ${(S * 0.02).toFixed(1)}px rgba(0, 0, 0, 0.55)`;
+    if (centerShadow) {
+      centerShadow.style.left = `${L.cx - S * 0.5}px`;
+      centerShadow.style.top = `${L.cy - S * 0.5}px`;
+      centerShadow.style.width = `${S}px`;
+      centerShadow.style.height = `${S}px`;
+      centerShadow.style.borderRadius = `${S * 0.06}px`;
+      centerShadow.style.boxShadow = `0 0 ${(S * 0.09).toFixed(1)}px ${(S * 0.02).toFixed(1)}px rgba(0, 0, 0, 0.55)`;
+    }
   }
 
   function paint(pos, t) {
@@ -646,8 +669,12 @@ export function mountCoverFlow(root, options) {
         st.clipCache[i] = clip;
       }
 
-      fadeRefs[i].style.opacity = String(Math.min(1, q.u));
-      shadowRefs[i].style.opacity = String(Math.max(0, 1 - q.u * 1.6));
+      fadeRefs[i].style.opacity = isTransparentStage
+        ? String(Math.min(0.65, q.u * 0.25))
+        : String(Math.min(1, q.u));
+      shadowRefs[i].style.opacity = isTransparentStage
+        ? String(Math.max(0.25, 1 - q.u * 0.28))
+        : String(Math.max(0, 1 - q.u * 1.6));
       if (ringRefs[i]) {
         ringRefs[i].style.opacity = (1 - smooth(0, 0.35, q.u)).toFixed(3);
       }
@@ -668,16 +695,18 @@ export function mountCoverFlow(root, options) {
       cap.style.visibility = op > 0 ? "visible" : "hidden";
     }
 
-    const base = Math.floor(pos);
-    const w = smooth(0, 1, pos - base);
-    const ia = mod(base, n);
-    const ib = mod(base + 1, n);
-    for (let i = 0; i < n; i++) {
-      const b = backRefs[i];
-      const op = i === ia ? 1 : i === ib ? w : 0;
-      b.style.opacity = op.toFixed(3);
-      b.style.zIndex = i === ib ? "2" : "1";
-      b.style.visibility = op > 0.001 ? "visible" : "hidden";
+    if (backRefs.length) {
+      const base = Math.floor(pos);
+      const w = smooth(0, 1, pos - base);
+      const ia = mod(base, n);
+      const ib = mod(base + 1, n);
+      for (let i = 0; i < n; i++) {
+        const b = backRefs[i];
+        const op = i === ia ? 1 : i === ib ? w : 0;
+        b.style.opacity = op.toFixed(3);
+        b.style.zIndex = i === ib ? "2" : "1";
+        b.style.visibility = op > 0.001 ? "visible" : "hidden";
+      }
     }
   }
 

@@ -3,7 +3,7 @@
 # name: discourse-westan
 # about: Westan Critic (albums/singles/reviews) for Discourse
 # meta_topic_id: 0
-# version: 0.2.0
+# version: 0.2.1
 # authors: Westan
 # url: https://github.com/forumwestan/discourse-westan
 # required_version: 3.2.0
