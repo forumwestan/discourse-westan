@@ -25,13 +25,6 @@ en:
           search_placeholder: "Buscar álbum ou artista na biblioteca..."
           quota_reached: "Daily limit reached."
           already_added: "Já adicionado"
-      side_menu:
-        open: "Open menu"
-        close: "Close menu"
-        login: "Sign in"
-        admin_panel: "Admin panel"
-        moderation_panel: "Moderation"
-        vip_panel: "VIP panel"
   admin_js:
     site_settings:
       categories:
