@@ -5,7 +5,6 @@ import { htmlSafe } from "@ember/template";
 import didInsert from "@ember/render-modifiers/modifiers/did-insert";
 import ScoreRing from "./score-ring";
 import {
-  ART_PRESET_NAMES,
   BACK_PATH,
   FOLDER_FRONT_H,
   FOLDER_H,
@@ -15,7 +14,6 @@ import {
   FRONT_PATH,
   fanSlot,
   hashString,
-  paintFolderArt,
   rng,
 } from "../../lib/westan-glass-folder-art";
 
@@ -24,7 +22,6 @@ let uidCounter = 0;
 export default class ArtistFolderCard extends Component {
   uid = `wgf-${++uidCounter}`;
   cleanupRoot = null;
-  artLive = true;
 
   get folder() {
     return this.args.folder || {};
@@ -62,15 +59,6 @@ export default class ArtistFolderCard extends Component {
     return `url(#${this.rimGradientId})`;
   }
 
-  get artPreset() {
-    const hash = hashString(this.folder.artist || "artist");
-    return ART_PRESET_NAMES[hash % ART_PRESET_NAMES.length];
-  }
-
-  get artSeed() {
-    return (hashString(this.folder.artist || "artist") % 19) + 1;
-  }
-
   get visibleSheets() {
     const items = this.folder.items || [];
     const slice = items.slice(0, FOLDER_MAX_VISIBLE).reverse();
@@ -78,7 +66,7 @@ export default class ArtistFolderCard extends Component {
       const slot = fanSlot(index, slice.length);
       const jitter = rng(hashString(review.album_title || String(review.id)) + index);
       const jx = ((jitter() - 0.5) * 10).toFixed(2);
-      const jr = ((jitter() - 0.5) * 3.2).toFixed(2);
+      const jr = ((jitter() - 0.5) * 3.4).toFixed(2);
       const depth = slice.length - 1 - index;
       return {
         id: review.id,
@@ -99,7 +87,6 @@ export default class ArtistFolderCard extends Component {
 
   willDestroy() {
     super.willDestroy(...arguments);
-    this.artLive = false;
     this.cleanupRoot?.();
     this.cleanupRoot = null;
   }
@@ -197,23 +184,6 @@ export default class ArtistFolderCard extends Component {
   }
 
   @action
-  setupArtCanvas(canvas) {
-    if (!canvas || typeof window === "undefined") {
-      return;
-    }
-    this.artLive = true;
-    paintFolderArt(this.artPreset, this.artSeed, 220, 180).then((src) => {
-      if (!this.artLive || !canvas.isConnected) {
-        return;
-      }
-      canvas.width = src.width;
-      canvas.height = src.height;
-      canvas.getContext("2d")?.drawImage(src, 0, 0);
-      canvas.setAttribute("data-ready", "");
-    });
-  }
-
-  @action
   handleOpen(event) {
     this.args.onOpen?.(this.folder, event.currentTarget);
   }
@@ -228,12 +198,7 @@ export default class ArtistFolderCard extends Component {
         <div class="gf-tilt">
           <div class="gf-shadow" aria-hidden="true"></div>
 
-          <div class="gf-back" style={{this.backClipStyle}} aria-hidden="true">
-            <canvas
-              class="gf-art"
-              aria-hidden="true"
-              {{didInsert this.setupArtCanvas}}
-            ></canvas>
+          <div class="gf-back gf-back--solid" style={{this.backClipStyle}} aria-hidden="true">
             <div class="gf-back-sheen"></div>
           </div>
 
@@ -262,13 +227,13 @@ export default class ArtistFolderCard extends Component {
                     <i class="gf-line-c"></i>
                     <i class="gf-line-d"></i>
                   </span>
+                  <span class="gf-sheet-head">
+                    <span class="gf-sheet-name">{{sheet.title}}</span>
+                    {{#if sheet.score}}
+                      <span class="gf-sheet-meta">{{sheet.score}}</span>
+                    {{/if}}
+                  </span>
                 {{/if}}
-                <span class="gf-sheet-head">
-                  <span class="gf-sheet-name">{{sheet.title}}</span>
-                  {{#if sheet.score}}
-                    <span class="gf-sheet-meta">{{sheet.score}}</span>
-                  {{/if}}
-                </span>
               </div>
             {{/each}}
           </div>

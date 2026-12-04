@@ -44,7 +44,7 @@ export default class CriticCoverFlow extends Component {
 
     this.destroyEngine = mountCoverFlow(element, {
       items: this.flowItems,
-      stageColor: "#0a0810",
+      stageColor: "transparent",
       accent: "#a12fe2",
       captionColor: "#ffffff",
       ariaLabel: "Avaliados recentemente",

@@ -21,6 +21,10 @@ export default class MyReviewsView extends Component {
   @tracked filterQuery = "";
   lastTriggerEl = null;
 
+  get userLabel() {
+    return this.args.displayName || this.args.username || "";
+  }
+
   get reviews() {
     return this.args.reviews || [];
   }
@@ -147,7 +151,7 @@ export default class MyReviewsView extends Component {
     <section class="westan-critic__section westan-my-reviews">
       <div class="westan-my-reviews__header">
         <div>
-          <h1 class="westan-title">Oi, {{@username}}</h1>
+          <h1 class="westan-title">Avaliações de {{this.userLabel}}</h1>
           <div class="westan-my-reviews__stats">
             <span><strong>{{this.artistFolders.length}}</strong> {{this.artistWord}}</span>
             <span class="westan-my-reviews__dot" aria-hidden="true">·</span>

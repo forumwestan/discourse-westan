@@ -1,6 +1,7 @@
 import { LinkTo } from "@ember/routing";
 import AlbumCard from "../../components/westan-critic/album-card";
 import CriticCoverFlow from "../../components/westan-critic/cover-flow";
+import TopAlbumList from "../../components/westan-critic/top-album-list";
 
 <template>
 <CriticCoverFlow @items={{@model.recentlyReviewed}} />
@@ -32,14 +33,10 @@ import CriticCoverFlow from "../../components/westan-critic/cover-flow";
 
 <section class="westan-critic__section">
   <div class="westan-critic__section-header">
-    <h2>Álbuns avaliados recentemente</h2>
-    <LinkTo @route="westan-critic.recent">→ Ver tudo</LinkTo>
+    <h2>Top 10 álbuns da Westan</h2>
+    <LinkTo @route="westan-critic.releases">→ Ver tudo</LinkTo>
   </div>
-  <div class="westan-grid westan-grid--critic">
-    {{#each @model.recentAlbums as |album|}}
-      <AlbumCard @album={{album}} />
-    {{/each}}
-  </div>
+  <TopAlbumList @albums={{@model.topAlbums}} />
 </section>
 
 <section class="westan-critic__section">

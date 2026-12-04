@@ -31,7 +31,7 @@ export default class WestanCriticIndexRoute extends DiscourseRoute {
         },
       }),
       ajax("/westan/critic/albums", {
-        data: { type: "album", reviewed: "true", order: "reviewed", limit: 20 },
+        data: { type: "album", reviewed: "true", order: "reviewed", limit: 200 },
       }),
       ajax("/westan/critic/albums", {
         data: { type: "single", reviewed: "true", order: "reviewed", limit: 20 },
@@ -53,9 +53,29 @@ export default class WestanCriticIndexRoute extends DiscourseRoute {
       .sort((a, b) => reviewedTimestamp(b) - reviewedTimestamp(a))
       .slice(0, 16);
 
+    const topAlbums = albumsList
+      .filter((a) => Number(a.avg_user_score || a.avg_critic_score || 0) > 0)
+      .slice()
+      .sort((a, b) => {
+        const scoreDiff =
+          Number(b.avg_user_score || b.avg_critic_score || 0) -
+          Number(a.avg_user_score || a.avg_critic_score || 0);
+        if (scoreDiff !== 0) {
+          return scoreDiff;
+        }
+        const countDiff =
+          Number(b.user_review_count || 0) - Number(a.user_review_count || 0);
+        if (countDiff !== 0) {
+          return countDiff;
+        }
+        return reviewedTimestamp(b) - reviewedTimestamp(a);
+      })
+      .slice(0, 10);
+
     return {
       thisWeek: thisWeek.albums || [],
-      recentAlbums: albumsList,
+      topAlbums,
+      recentAlbums: albumsList.slice(0, 20),
       recentSingles: singlesList,
       recentlyReviewed,
       upcoming: (upcoming.albums || [])[0],

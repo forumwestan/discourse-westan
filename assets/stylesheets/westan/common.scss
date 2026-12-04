@@ -4,8 +4,8 @@
   --westan-accent: #9333ea;
   --westan-accent-hover: #7c3aed;
   --westan-accent-dark: #c77cff;
-  --westan-font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
-  --westan-font-display: "Roboto Condensed", sans-serif;
+  --westan-font-sans: var(--font-family, system-ui, -apple-system, sans-serif);
+  --westan-font-display: var(--heading-font-family, var(--font-family, system-ui, -apple-system, sans-serif));
   --westan-radius: 16px;
   --westan-radius-sm: 10px;
 }
