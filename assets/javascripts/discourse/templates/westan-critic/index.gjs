@@ -1,16 +1,9 @@
-import { i18n } from "discourse-i18n";
 import { LinkTo } from "@ember/routing";
 import AlbumCard from "../../components/westan-critic/album-card";
-import HeroSlider from "../../components/westan-critic/hero-slider";
+import CriticCoverFlow from "../../components/westan-critic/cover-flow";
 
 <template>
-<HeroSlider />
-
-<div class="westan-critic__actions">
-  <LinkTo @route="westan-critic.add" class="westan-critic__add-button">
-    Adicionar
-  </LinkTo>
-</div>
+<CriticCoverFlow @items={{@model.recentlyReviewed}} />
 
 {{#if @model.upcoming}}
   <section class="westan-critic__section westan-critic__section--feature">

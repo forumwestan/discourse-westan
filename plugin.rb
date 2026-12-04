@@ -1,22 +1,21 @@
 # frozen_string_literal: true
 
 # name: discourse-westan
-# about: Westan Critic (albums/reviews) and hamburger side menu for Discourse
+# about: Westan Critic (albums/singles/reviews) for Discourse
 # meta_topic_id: 0
-# version: 0.1.0
+# version: 0.2.0
 # authors: Westan
-# url: https://github.com/westan/discourse-westan
+# url: https://github.com/forumwestan/discourse-westan
 # required_version: 3.2.0
 
 enabled_site_setting :westan_enabled
 
 register_asset "stylesheets/westan/common.scss"
 register_asset "stylesheets/westan/critic.scss"
-register_asset "stylesheets/westan/side-menu.scss"
 
 register_svg_icon "star"
-register_svg_icon "bars"
 register_svg_icon "pen-to-square"
+register_svg_icon "xmark"
 
 module ::Westan
   PLUGIN_NAME = "discourse-westan"

@@ -3,7 +3,6 @@
 Plugin Discourse do Fórum Westan para o **Westan Critic**:
 
 - **Westan Critic** — catálogo de álbuns/singles com reviews de usuários e imprensa
-- **Side menu (hamburger)** — menu lateral com atalho para o Critic e itens customizáveis via settings
 
 Tópicos, notificações, perfil, mensagens e moderação continuam 100% padrão do Discourse — o plugin não mexe nessas áreas.
 
@@ -26,8 +25,6 @@ Em **Admin → Settings → Plugins**:
 | `westan_critic_editor_group` | grupo que pode adicionar álbuns sem cota diária (default: `staff`) |
 | `westan_critic_daily_quota` | quota diária para usuários comuns (default: 10) |
 | `westan_deezer_api_base` | endpoint da API de busca Deezer (público, sem key) |
-| `westan_side_menu_enabled` | renderiza o menu hambúrguer |
-| `westan_side_menu_items_json` | JSON `[{"id","label","path","icon","visible"}]` para itens extras |
 
 ## Rotas públicas
 

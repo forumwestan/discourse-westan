@@ -1,6 +1,12 @@
 import DiscourseRoute from "discourse/routes/discourse";
 import { ajax } from "discourse/lib/ajax";
 
+function reviewedTimestamp(item) {
+  const raw = item?.last_reviewed_at || item?.created_at || item?.release_date;
+  const ms = raw ? Date.parse(raw) : 0;
+  return Number.isFinite(ms) ? ms : 0;
+}
+
 export default class WestanCriticIndexRoute extends DiscourseRoute {
   async model() {
     const today = new Date();
@@ -30,13 +36,28 @@ export default class WestanCriticIndexRoute extends DiscourseRoute {
       ajax("/westan/critic/albums", {
         data: { type: "single", reviewed: "true", order: "reviewed", limit: 20 },
       }),
-      ajax("/westan/critic/albums", { data: { upcoming: "true", include_upcoming: "true", limit: 1 } }),
+      ajax("/westan/critic/albums", {
+        data: { upcoming: "true", include_upcoming: "true", limit: 1 },
+      }),
     ]);
+
+    const albumsList = recentAlbums.albums || [];
+    const singlesList = recentSingles.albums || [];
+    const byId = new Map();
+    for (const item of [...albumsList, ...singlesList]) {
+      if (item?.id && !byId.has(item.id)) {
+        byId.set(item.id, item);
+      }
+    }
+    const recentlyReviewed = [...byId.values()]
+      .sort((a, b) => reviewedTimestamp(b) - reviewedTimestamp(a))
+      .slice(0, 16);
 
     return {
       thisWeek: thisWeek.albums || [],
-      recentAlbums: recentAlbums.albums || [],
-      recentSingles: recentSingles.albums || [],
+      recentAlbums: albumsList,
+      recentSingles: singlesList,
+      recentlyReviewed,
       upcoming: (upcoming.albums || [])[0],
     };
   }
