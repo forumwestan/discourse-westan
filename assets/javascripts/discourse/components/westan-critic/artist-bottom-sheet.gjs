@@ -235,12 +235,7 @@ export default class ArtistBottomSheet extends Component {
           <div class="wc-sheet__grabber" aria-hidden="true"></div>
 
           <header class="wc-sheet__header">
-            <div class="wc-sheet__title-group">
-              <h2 id="wc-sheet-artist-title">{{this.folder.artist}}</h2>
-              <p>{{this.folder.metaLabel}}</p>
-            </div>
-
-            <div class="wc-sheet__header-right">
+            <div class="wc-sheet__artist-head">
               {{#if this.folder.avgScore}}
                 <ScoreRing
                   @score={{this.folder.avgScore}}
@@ -248,15 +243,20 @@ export default class ArtistBottomSheet extends Component {
                   @inline={{true}}
                 />
               {{/if}}
-              <button
-                type="button"
-                class="wc-sheet__close"
-                aria-label="Fechar"
-                {{on "click" this.requestClose}}
-              >
-                {{dIcon "xmark"}}
-              </button>
+              <div class="wc-sheet__title-group">
+                <h2 id="wc-sheet-artist-title">{{this.folder.artist}}</h2>
+                <p>{{this.folder.metaLabel}}</p>
+              </div>
             </div>
+
+            <button
+              type="button"
+              class="wc-sheet__close"
+              aria-label="Fechar"
+              {{on "click" this.requestClose}}
+            >
+              {{dIcon "xmark"}}
+            </button>
           </header>
         </div>
 
