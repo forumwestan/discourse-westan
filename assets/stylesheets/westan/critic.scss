@@ -2365,6 +2365,13 @@ canvas.gf-art[data-ready] {
     gap: 12px;
   }
 
+  &__artist-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
   &__title-group {
     min-width: 0;
 
@@ -2821,6 +2828,18 @@ canvas.gf-art[data-ready] {
 
   .westan-critic__section-header a {
     font-weight: 700;
+  }
+
+  .westan-critic__section-header a.westan-critic__add-button.jelly,
+  a.westan-critic__add-button.jelly {
+    color: var(--primary, #111827);
+    font-weight: 700;
+
+    &:visited,
+    &:hover,
+    &:focus-visible {
+      color: var(--primary, #111827);
+    }
   }
 
   .westan-coverflow-stage {
