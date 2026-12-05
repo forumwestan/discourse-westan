@@ -1,13 +1,9 @@
 import { i18n } from "discourse-i18n";
-import AlbumCard from "../../components/westan-critic/album-card";
+import TopAlbumList from "../../components/westan-critic/top-album-list";
 
 <template>
 <section class="westan-critic__section">
   <h1 class="westan-title">{{i18n "westan.critic.nav.releases"}}</h1>
-  <div class="westan-grid westan-grid--critic">
-    {{#each @model.albums as |album|}}
-      <AlbumCard @album={{album}} />
-    {{/each}}
-  </div>
+  <TopAlbumList @albums={{@model.albums}} />
 </section>
 </template>
