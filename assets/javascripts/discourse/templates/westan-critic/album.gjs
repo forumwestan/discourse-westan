@@ -7,7 +7,14 @@ import ReviewItem from "../../components/westan-critic/review-item";
 
 <template>
 <article class="westan-album-page">
-  <LinkTo @route="westan-critic.index" class="westan-album-page__back">‹ Voltar</LinkTo>
+  <LinkTo @route="westan-critic.index" class="westan-add-form__back westan-album-page__back">
+    <span class="westan-back-circle" aria-hidden="true">
+      <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 12H4M4 12L10 18M4 12L10 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+    <span>Voltar</span>
+  </LinkTo>
 
   <header class="westan-album-page__hero">
     <div class="westan-album-page__cover-wrap">

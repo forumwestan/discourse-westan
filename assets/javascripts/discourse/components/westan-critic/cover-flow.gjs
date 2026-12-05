@@ -64,7 +64,7 @@ export default class CriticCoverFlow extends Component {
       <div class="westan-critic__section-header">
         <h2>Avaliados recentemente</h2>
         <div class="westan-coverflow-section__actions">
-          <LinkTo @route="westan-critic.add" class="westan-critic__add-button">
+          <LinkTo @route="westan-critic.add" class="westan-critic__add-button jelly">
             + Adicionar
           </LinkTo>
         </div>

@@ -11,7 +11,14 @@ export default class CriticNavPill extends Component {
   cleanup = null;
 
   get shouldShow() {
-    return this.router.currentRouteName !== "westan-critic.add";
+    const hiddenRoutes = [
+      "westan-critic.add",
+      "westan-critic.album",
+      "westan-critic.single",
+      "westan-critic.album-review",
+      "westan-critic.single-review",
+    ];
+    return !hiddenRoutes.includes(this.router.currentRouteName);
   }
 
   willDestroy() {

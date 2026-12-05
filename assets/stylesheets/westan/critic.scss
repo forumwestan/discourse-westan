@@ -139,30 +139,34 @@
 .westan-critic__add-button {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 0 18px;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 20px;
   border-radius: 999px;
-  background: var(--tertiary, #9333ea);
-  color: var(--wb-pill-text, #fff);
-  font-size: 0.86rem;
-  font-weight: 800;
+  font-size: 0.88rem;
+  font-weight: 700;
   text-decoration: none;
   touch-action: manipulation;
   user-select: none;
-  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms ease;
 
-  &:visited {
+  &:not(.jelly) {
+    background: var(--tertiary, #9333ea);
     color: var(--wb-pill-text, #fff);
-  }
+    transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms ease;
 
-  &:active {
-    transform: scale(0.96);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      opacity: 0.9;
+    &:visited {
       color: var(--wb-pill-text, #fff);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        opacity: 0.9;
+        color: var(--wb-pill-text, #fff);
+      }
     }
   }
 }
@@ -1854,17 +1858,17 @@ body[class*="dark"] .westan-critic-shell {
   min-width: 0;
 }
 
-/* Glass Folder Card — solid folder back, prominent rising album covers, frosted front */
+/* Glass Folder Card — solid folder back, wider 4:3 rising album covers, compact frosted front */
 .gf-root {
   --gf-px: 0;
   --gf-py: 0;
   --gf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --gf-spring: cubic-bezier(0.34, 1.36, 0.5, 1);
   --gf-hinge: 0deg;
-  --gf-lift: -28px;
-  --gf-spread: 12px;
-  --gf-fan: 2.2deg;
-  --gf-stack: 18px;
+  --gf-lift: -34px;
+  --gf-spread: 34px;
+  --gf-fan: 6.5deg;
+  --gf-stack: 14px;
   --gf-ink: var(--primary, #141416);
   --gf-ink-soft: var(--wb-muted, color-mix(in srgb, var(--primary, #141416) 58%, transparent));
 
@@ -1878,20 +1882,20 @@ body[class*="dark"] .westan-critic-shell {
 }
 
 .gf-root:focus-within {
-  --gf-hinge: -13deg;
+  --gf-hinge: -14deg;
   --gf-lift: -56px;
-  --gf-spread: 22px;
-  --gf-fan: 3.4deg;
-  --gf-stack: 20px;
+  --gf-spread: 46px;
+  --gf-fan: 9deg;
+  --gf-stack: 18px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .gf-root:hover {
-    --gf-hinge: -13deg;
+    --gf-hinge: -14deg;
     --gf-lift: -56px;
-    --gf-spread: 22px;
-    --gf-fan: 3.4deg;
-    --gf-stack: 20px;
+    --gf-spread: 46px;
+    --gf-fan: 9deg;
+    --gf-stack: 18px;
   }
 }
 
@@ -1997,17 +2001,17 @@ canvas.gf-art[data-ready] {
 .gf-sheet {
   box-sizing: border-box;
   position: absolute;
-  left: 34px;
-  top: 70px;
-  width: 272px;
-  height: 210px;
-  border-radius: 18px;
+  left: 68px;
+  top: 96px;
+  width: 204px;
+  height: 153px;
+  border-radius: 15px;
   overflow: hidden;
   background: linear-gradient(180deg, #ffffff 0%, #f2f2f0 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 0 0 0.5px rgba(0, 0, 0, 0.12),
-    0 12px 28px -8px rgba(10, 12, 20, 0.34);
+    0 12px 26px -8px rgba(10, 12, 20, 0.34);
   transform-origin: 50% 100%;
   transform:
     translate(
@@ -2039,8 +2043,8 @@ canvas.gf-art[data-ready] {
   position: absolute;
   left: 0;
   top: 0;
-  width: 272px;
-  height: 210px;
+  width: 204px;
+  height: 153px;
   max-width: none;
   object-fit: cover;
 }
@@ -2110,9 +2114,9 @@ canvas.gf-art[data-ready] {
 .gf-front {
   position: absolute;
   left: 0;
-  top: 86px;
+  top: 116px;
   width: 340px;
-  height: 186px;
+  height: 156px;
   z-index: 10;
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
   backdrop-filter: blur(22px) saturate(1.5);
@@ -2147,7 +2151,7 @@ canvas.gf-art[data-ready] {
 
 .gf-front-rim {
   width: 340px;
-  height: 186px;
+  height: 156px;
 
   path {
     stroke-width: 2.4;
@@ -2178,19 +2182,19 @@ canvas.gf-art[data-ready] {
 
 .gf-label {
   position: absolute;
-  left: 26px;
-  bottom: 28px;
+  left: 24px;
+  bottom: 22px;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  max-width: 214px;
+  gap: 4px;
+  max-width: 218px;
   pointer-events: none;
   color: var(--gf-ink);
 }
 
 .gf-title {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.015em;
@@ -2201,7 +2205,7 @@ canvas.gf-art[data-ready] {
 
 .gf-meta {
   font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--gf-ink-soft);
@@ -2212,8 +2216,8 @@ canvas.gf-art[data-ready] {
 
 .gf-score-corner {
   position: absolute;
-  right: 22px;
-  bottom: 22px;
+  right: 20px;
+  bottom: 18px;
   z-index: 12;
   pointer-events: none;
   transition: transform 0.35s var(--gf-spring), opacity 0.6s var(--gf-ease) 0.5s, scale 0.6s var(--gf-spring) 0.5s;
@@ -2822,5 +2826,42 @@ canvas.gf-art[data-ready] {
   .westan-coverflow-stage {
     overflow-x: clip;
     overflow-y: visible;
+  }
+}
+
+/* ==================== Adicionados recentemente — Cabeçalho com busca ==================== */
+
+.westan-critic__recent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+
+  .westan-title {
+    margin: 0;
+  }
+}
+
+.westan-critic__recent-search {
+  flex: 1 1 240px;
+  max-width: 340px;
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid var(--wb-border, var(--critic-line-adaptive, rgba(17, 24, 39, 0.14)));
+    border-radius: 999px;
+    background: var(--wb-surface, var(--secondary, #fff));
+    color: var(--primary, #111827);
+    font-size: 16px;
+    outline: none;
+
+    &:focus {
+      border-color: var(--tertiary, #9333ea);
+    }
   }
 }

@@ -5,8 +5,8 @@
 
 export const FOLDER_W = 340;
 export const FOLDER_H = 272;
-export const FOLDER_HEADROOM = 82;
-export const FOLDER_FRONT_TOP = 86;
+export const FOLDER_HEADROOM = 88;
+export const FOLDER_FRONT_TOP = 116;
 export const FOLDER_FRONT_H = FOLDER_H - FOLDER_FRONT_TOP;
 export const FOLDER_MAX_VISIBLE = 4;
 
