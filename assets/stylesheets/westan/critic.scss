@@ -2884,3 +2884,41 @@ canvas.gf-art[data-ready] {
     }
   }
 }
+
+/* ==================== Título no lugar da capa (item ainda sem imagem) ==================== */
+
+.westan-album-page__cover-wrap,
+.westan-album-card__cover {
+  container-type: inline-size;
+}
+
+.westan-album-page__cover-wrap,
+.westan-album-card__cover,
+.westan-top-list__cover,
+.westan-my-review-row__cover,
+.wc-sheet__item-cover {
+  > span:not(.wc-score-ring) {
+    display: -webkit-box;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
+    color: #3b0764;
+    font-size: 0.6rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    padding-inline: 4px;
+  }
+}
+
+// O tamanho acompanha a largura do quadro, para o título caber inteiro.
+.westan-album-page__cover-wrap,
+.westan-album-card__cover {
+  > span:not(.wc-score-ring) {
+    padding-inline: 8cqi;
+    font-size: 10cqi;
+  }
+}

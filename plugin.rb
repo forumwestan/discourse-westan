@@ -3,7 +3,7 @@
 # name: discourse-westan
 # about: Westan Critic (albums/singles/reviews) for Discourse
 # meta_topic_id: 0
-# version: 0.2.3
+# version: 0.2.4
 # authors: Westan
 # url: https://github.com/forumwestan/discourse-westan
 # required_version: 3.2.0
@@ -22,6 +22,7 @@ module ::Westan
 end
 
 require_relative "lib/westan/engine"
+require_relative "lib/westan/deezer_cover"
 
 after_initialize do
   require_relative "app/models/westan/critic_album"
@@ -34,6 +35,7 @@ after_initialize do
   require_relative "app/controllers/westan/critic_reviews_controller"
   require_relative "app/controllers/westan/deezer_controller"
   require_relative "app/controllers/westan/admin_controller"
+  require_relative "app/jobs/scheduled/westan_fill_missing_covers"
 
   Westan::Engine.routes.draw do
     # Critic

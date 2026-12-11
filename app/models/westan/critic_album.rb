@@ -34,6 +34,8 @@ module Westan
     scope :released, -> { where(is_upcoming: false) }
     scope :upcoming, -> { where(is_upcoming: true) }
     scope :reviewed, -> { joins(:reviews).distinct }
+    scope :missing_cover,
+          -> { where("cover_url IS NULL OR cover_url = '' OR cover_url LIKE '%/cover//%'") }
 
     def last_reviewed_at
       reviews.maximum(:created_at)

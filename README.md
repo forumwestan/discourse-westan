@@ -26,6 +26,10 @@ Em **Admin → Settings → Plugins**:
 | `westan_critic_daily_quota` | quota diária para usuários comuns (default: 10) |
 | `westan_deezer_api_base` | endpoint da API de busca Deezer (público, sem key) |
 
+## Capas que faltam
+
+Um item cadastrado antes do lançamento pode entrar sem capa, porque o Deezer ainda não a publicou. A cada 6 horas, `Jobs::WestanFillMissingCovers` procura no Deezer até 20 itens sem imagem e preenche a capa quando título e artista são iguais. Capas já definidas não são trocadas. Enquanto a imagem não chega, o título aparece no quadro.
+
 ## Rotas públicas
 
 - `/critic`, `/critic/releases`, `/critic/recent`
